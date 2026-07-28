@@ -1,0 +1,123 @@
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg-app, #0f1013);
+  transition: background-color 0.3s ease;
+}
+
+/* The Grain/Noise effect */
+.bg-grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3E");
+}
+
+.blobs-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(100px);
+  z-index: 1;
+  transform: translate(var(--mouse-x, 0), var(--mouse-y, 0));
+  transition: transform 0.2s ease-out;
+}
+
+.blob {
+  position: absolute;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: blob-move 35s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+  /* Organic shape */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+.blob-1 {
+  width: 85vw;
+  height: 85vw;
+  background: radial-gradient(circle at center, #4338ca 0%, #312e81 30%, transparent 70%);
+  top: -25%;
+  left: -20%;
+  animation-duration: 45s;
+}
+
+.blob-2 {
+  width: 75vw;
+  height: 75vw;
+  background: radial-gradient(circle at center, #7e22ce 0%, #581c87 30%, transparent 70%);
+  bottom: -15%;
+  right: -10%;
+  animation-duration: 55s;
+  animation-delay: -12s;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.blob-3 {
+  width: 65vw;
+  height: 65vw;
+  background: radial-gradient(circle at center, #0369a1 0%, #075985 30%, transparent 70%);
+  top: 15%;
+  right: 5%;
+  animation-duration: 50s;
+  animation-delay: -25s;
+  border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+}
+
+.blob-4 {
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle at center, #be185d 0%, #9d174d 30%, transparent 70%);
+  bottom: 5%;
+  left: 10%;
+  animation-duration: 60s;
+  animation-delay: -35s;
+  border-radius: 30% 70% 70% 30% / 50% 60% 40% 50%;
+}
+
+.blob-5 {
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle at center, #15803d 0%, #14532d 30%, transparent 70%);
+  top: 35%;
+  left: 35%;
+  animation-duration: 65s;
+  animation-delay: -8s;
+  opacity: 0.25;
+  border-radius: 80% 20% 50% 50% / 50% 50% 20% 80%;
+}
+
+@keyframes blob-move {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(15%, 10%) scale(1.2) rotate(120deg);
+  }
+  66% {
+    transform: translate(-10%, 20%) scale(0.8) rotate(240deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(360deg);
+  }
+}
+
+/* Light mode adjustments */
+[data-theme='light'] .blobs-container {
+  opacity: 0.2;
+}
+
+[data-theme='light'] .bg-grain {
+  opacity: 0.02;
+}

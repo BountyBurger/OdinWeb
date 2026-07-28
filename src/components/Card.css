@@ -1,0 +1,164 @@
+.card {
+    width: 100px;
+    height: 140px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    box-sizing: border-box;
+    position: relative;
+    user-select: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card.selected {
+    transform: translateY(-20px);
+    box-shadow: 0 0 0 4px #fff, 0 10px 20px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+/* Color definitions */
+.card-yellow {
+    background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+    color: #5c4000;
+}
+
+.card-blue {
+    background: linear-gradient(135deg, #a1c4fd 0%, #1976d2 100%);
+    color: #0d47a1;
+}
+
+.card-green {
+    background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    color: #1b5e20;
+}
+
+.card-pink {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    color: #c2185b;
+}
+
+.card-brown {
+    background: linear-gradient(135deg, #d7ccc8 0%, #8d6e63 100%);
+    color: #3e2723;
+}
+
+.card-red {
+    background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    color: #b71c1c;
+}
+
+
+.card-corner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 4px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.card-corner.bottom-right {
+    transform: rotate(180deg);
+}
+
+.card-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.card-number-large {
+    font-size: 3rem;
+    font-weight: 800;
+    opacity: 0.8;
+}
+
+.card-back {
+    background: repeating-linear-gradient(45deg,
+            var(--bg-app),
+            var(--bg-app) 10px,
+            var(--secondary-color) 10px,
+            var(--secondary-color) 20px);
+    border: 2px solid var(--card-border);
+}
+
+[data-theme='light'] .card-back {
+    background: repeating-linear-gradient(45deg,
+            #e2e8f0,
+            #e2e8f0 10px,
+            #cbd5e1 10px,
+            #cbd5e1 20px);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.card-back::after {
+    content: "ODIN";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text-main);
+    opacity: 0.4;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 640px) {
+    .card {
+        width: 70px;
+        height: 98px;
+        border-radius: 8px;
+        padding: 5px;
+    }
+
+    .card.selected {
+        transform: translateY(-12px);
+        box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-corner {
+        font-size: 0.9rem;
+        padding: 0 2px;
+    }
+
+    .card-number-large {
+        font-size: 2rem;
+    }
+
+    .card-back::after {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 380px) {
+    .card {
+        width: 60px;
+        height: 84px;
+        padding: 4px;
+        border-radius: 6px;
+    }
+
+    .card.selected {
+        transform: translateY(-10px);
+    }
+
+    .card-corner {
+        font-size: 0.75rem;
+    }
+
+    .card-number-large {
+        font-size: 1.6rem;
+    }
+}

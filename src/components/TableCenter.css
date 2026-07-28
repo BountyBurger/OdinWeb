@@ -1,0 +1,117 @@
+.table-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: var(--input-bg);
+    border-radius: 20px;
+    border: 2px solid var(--card-border);
+    margin: 20px 0;
+    min-width: 300px;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 200px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+[data-theme='light'] .table-center {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.table-center.pickup-phase {
+    background: rgba(91, 58, 250, 0.1);
+    border-color: #5b3afa;
+    box-shadow: 0 0 20px rgba(91, 58, 250, 0.3);
+}
+
+.table-center.landing-active {
+    animation: centerLandingPulse 0.6s ease-out;
+}
+
+@keyframes centerLandingPulse {
+    0% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0);
+        border-color: var(--card-border);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.6);
+        border-color: #ffd700;
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0);
+        border-color: var(--card-border);
+        transform: scale(1);
+    }
+}
+
+.center-label {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.center-cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.empty-center-placeholder {
+    color: var(--text-dim);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.center-card-wrapper {
+    transition: transform 0.2s;
+}
+
+.center-card-wrapper.clickable {
+    cursor: pointer;
+}
+
+.center-card-wrapper.clickable:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.played-by-label {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .table-center {
+        min-width: 0;
+        padding: 15px 10px;
+        margin: 10px 0;
+        min-height: 130px;
+        border-radius: 16px;
+    }
+
+    .center-label {
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .center-cards {
+        gap: 6px;
+    }
+
+    .played-by-label {
+        margin-top: 10px;
+        font-size: 0.75rem;
+    }
+}
